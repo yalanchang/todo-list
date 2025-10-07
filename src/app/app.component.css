@@ -1,171 +1,119 @@
-.container {
-  max-width: 800px;
-  margin: 0 auto;
+.todo-app {
+  max-width: 600px;
+  margin: 50px auto;
   padding: 20px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-header {
-  text-align: center;
-  margin-bottom: 30px;
+  font-family: Arial, sans-serif;
 }
 
 h1 {
+  text-align: center;
   color: #333;
-  font-size: 2.5rem;
-  margin: 0;
 }
 
 .add-todo {
-  background: white;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  display: flex;
+  gap: 10px;
   margin-bottom: 20px;
 }
 
-.input-title {
-  width: 100%;
-  padding: 12px;
-  border: 2px solid #e0e0e0;
+.add-todo input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ddd;
   border-radius: 4px;
-  font-size: 16px;
-  margin-bottom: 10px;
 }
 
-.input-description {
-  width: 100%;
-  padding: 12px;
-  border: 2px solid #e0e0e0;
-  border-radius: 4px;
-  font-size: 14px;
-  min-height: 80px;
-  margin-bottom: 10px;
-  resize: vertical;
-}
-
-.btn-add {
-  width: 100%;
-  padding: 12px;
-  background: #4CAF50;
+.add-todo button {
+  padding: 10px 20px;
+  background-color: #4CAF50;
   color: white;
   border: none;
   border-radius: 4px;
-  font-size: 16px;
   cursor: pointer;
-  transition: background 0.3s;
 }
 
-.btn-add:hover {
-  background: #45a049;
+.add-todo button:hover {
+  background-color: #45a049;
 }
 
 .filters {
   display: flex;
   gap: 10px;
   margin-bottom: 20px;
+  justify-content: center;
 }
 
 .filters button {
-  flex: 1;
-  padding: 10px;
-  border: 2px solid #e0e0e0;
-  background: white;
+  padding: 8px 16px;
+  border: 1px solid #ddd;
+  background-color: white;
   border-radius: 4px;
   cursor: pointer;
-  transition: all 0.3s;
 }
 
 .filters button.active {
-  background: #2196F3;
+  background-color: #2196F3;
   color: white;
   border-color: #2196F3;
 }
 
 .todo-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  list-style: none;
+  padding: 0;
 }
 
-.todo-item {
-  background: white;
-  padding: 15px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+.todo-list li {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  transition: all 0.3s;
+  gap: 10px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  background-color: white;
 }
 
-.todo-item:hover {
-  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-}
-
-.todo-item.completed {
+.todo-list li.completed {
   opacity: 0.6;
-}
-
-.todo-item.completed .todo-text h3 {
   text-decoration: line-through;
 }
 
-.todo-content {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  flex: 1;
-}
-
-.todo-content input[type="checkbox"] {
+.todo-list input[type="checkbox"] {
   width: 20px;
   height: 20px;
-  margin-top: 2px;
   cursor: pointer;
 }
 
-.todo-text {
+.todo-content {
   flex: 1;
 }
 
-.todo-text h3 {
-  margin: 0 0 5px 0;
-  color: #333;
-  font-size: 18px;
+.todo-content strong {
+  display: block;
+  margin-bottom: 5px;
 }
 
-.todo-text p {
-  margin: 0 0 5px 0;
+.todo-content p {
+  margin: 0;
   color: #666;
   font-size: 14px;
 }
 
-.date {
-  font-size: 12px;
-  color: #999;
-}
-
-.btn-delete {
-  padding: 8px 16px;
-  background: #f44336;
+.todo-list button {
+  padding: 6px 12px;
+  background-color: #f44336;
   color: white;
   border: none;
   border-radius: 4px;
   cursor: pointer;
-  transition: background 0.3s;
 }
 
-.btn-delete:hover {
-  background: #da190b;
+.todo-list button:hover {
+  background-color: #da190b;
 }
 
-.empty-state {
+.footer {
   text-align: center;
-  padding: 40px;
-  color: #999;
-}
-
-.empty-state p {
-  font-size: 18px;
+  margin-top: 20px;
+  color: #666;
 }
