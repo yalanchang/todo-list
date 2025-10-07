@@ -1,0 +1,41 @@
+<div class="todo-app">
+  <h1>Todo App</h1>
+  
+  <div class="add-todo">
+    <input 
+      type="text" 
+      [(ngModel)]="newTodoTitle" 
+      placeholder="Todo title"
+      (keyup.enter)="addTodo()">
+    <input 
+      type="text" 
+      [(ngModel)]="newTodoDescription" 
+      placeholder="Description"
+      (keyup.enter)="addTodo()">
+    <button (click)="addTodo()">Add</button>
+  </div>
+
+  <div class="filters">
+    <button [class.active]="filter === 'all'" (click)="setFilter('all')">All</button>
+    <button [class.active]="filter === 'active'" (click)="setFilter('active')">Active</button>
+    <button [class.active]="filter === 'completed'" (click)="setFilter('completed')">Completed</button>
+  </div>
+
+  <ul class="todo-list">
+    <li *ngFor="let todo of filteredTodos" [class.completed]="todo.completed">
+      <input 
+        type="checkbox" 
+        [checked]="todo.completed"
+        (change)="toggleTodo(todo.id)">
+      <div class="todo-content">
+        <strong>{{ todo.title }}</strong>
+        <p *ngIf="todo.description">{{ todo.description }}</p>
+      </div>
+      <button (click)="deleteTodo(todo.id)">Delete</button>
+    </li>
+  </ul>
+
+  <div class="footer">
+    {{ activeTodoCount }} items left
+  </div>
+</div>
