@@ -1,0 +1,68 @@
+<div class="container">
+  <header>
+    <h1>Todo 待辦清單</h1>
+  </header>
+
+  <div class="add-todo">
+    <input
+      type="text"
+      [(ngModel)]="newTodoTitle"
+      placeholder="輸入待辦事項標題..."
+      (keyup.enter)="addTodo()"
+      class="input-title"
+    />
+    <textarea
+      [(ngModel)]="newTodoDescription"
+      placeholder="描述 (選填)"
+      class="input-description"
+    ></textarea>
+    <button (click)="addTodo()" class="btn-add">新增</button>
+  </div>
+
+  <div class="filters">
+    <button 
+      [class.active]="filter === 'all'"
+      (click)="setFilter('all')"
+    >
+      全部 ({{ todos.length }})
+    </button>
+    <button 
+      [class.active]="filter === 'active'"
+      (click)="setFilter('active')"
+    >
+      未完成 ({{ activeTodoCount }})
+    </button>
+    <button 
+      [class.active]="filter === 'completed'"
+      (click)="setFilter('completed')"
+    >
+      已完成 ({{ todos.length - activeTodoCount }})
+    </button>
+  </div>
+
+  <div class="todo-list">
+    <div 
+      *ngFor="let todo of filteredTodos" 
+      class="todo-item"
+      [class.completed]="todo.completed"
+    >
+      <div class="todo-content">
+        <input
+          type="checkbox"
+          [checked]="todo.completed"
+          (change)="toggleTodo(todo.id)"
+        />
+        <div class="todo-text">
+          <h3>{{ todo.title }}</h3>
+          <p *ngIf="todo.description">{{ todo.description }}</p>
+          <span class="date">{{ todo.createdAt | date:'short' }}</span>
+        </div>
+      </div>
+      <button (click)="deleteTodo(todo.id)" class="btn-delete">刪除</button>
+    </div>
+  </div>
+
+  <div *ngIf="filteredTodos.length === 0" class="empty-state">
+    <p>目前沒有待辦事項</p>
+  </div>
+</div>
