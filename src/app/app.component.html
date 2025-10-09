@@ -5,37 +5,63 @@
     <input 
       type="text" 
       [(ngModel)]="newTodoTitle" 
-      placeholder="Todo title"
+      placeholder="標題"
       (keyup.enter)="addTodo()">
     <input 
       type="text" 
       [(ngModel)]="newTodoDescription" 
-      placeholder="Description"
+      placeholder="描述"
       (keyup.enter)="addTodo()">
-    <button (click)="addTodo()">Add</button>
+    <button (click)="addTodo()">新增</button>
   </div>
 
   <div class="filters">
-    <button [class.active]="filter === 'all'" (click)="setFilter('all')">All</button>
-    <button [class.active]="filter === 'active'" (click)="setFilter('active')">Active</button>
-    <button [class.active]="filter === 'completed'" (click)="setFilter('completed')">Completed</button>
+    <button [class.active]="filter === 'all'" (click)="setFilter('all')">全部</button>
+    <button [class.active]="filter === 'active'" (click)="setFilter('active')">執行中</button>
+    <button [class.active]="filter === 'completed'" (click)="setFilter('completed')">已完成</button>
   </div>
 
   <ul class="todo-list">
     <li *ngFor="let todo of filteredTodos" [class.completed]="todo.completed">
-      <input 
-        type="checkbox" 
-        [checked]="todo.completed"
-        (change)="toggleTodo(todo.id)">
-      <div class="todo-content">
-        <strong>{{ todo.title }}</strong>
-        <p *ngIf="todo.description">{{ todo.description }}</p>
+      
+      <!-- 正常顯示模式 -->
+      <div *ngIf="editingTodoId !== todo.id" class="todo-item">
+        <input 
+          type="checkbox" 
+          [checked]="todo.completed"
+          (change)="toggleTodo(todo.id)">
+        <div class="todo-content">
+          <strong>{{ todo.title }}</strong>
+          <p *ngIf="todo.description">{{ todo.description }}</p>
+        </div>
+        <div class="todo-actions">
+          <button class="edit-btn" (click)="startEditing(todo)">編輯</button>
+          <button class="delete-btn" (click)="deleteTodo(todo.id)">🗑️</button>
+        </div>
       </div>
-      <button (click)="deleteTodo(todo.id)">Delete</button>
+
+      <!-- 編輯模式 -->
+      <div *ngIf="editingTodoId === todo.id" class="edit-mode">
+        <input 
+          type="text" 
+          [(ngModel)]="editingTitle" 
+          placeholder="標題"
+          (keyup.enter)="saveEditing()">
+        <input 
+          type="text" 
+          [(ngModel)]="editingDescription" 
+          placeholder="描述"
+          (keyup.enter)="saveEditing()">
+        <div class="edit-actions">
+          <button class="save-btn" (click)="saveEditing()">儲存</button>
+          <button class="cancel-btn" (click)="cancelEditing()">取消</button>
+        </div>
+      </div>
+
     </li>
   </ul>
 
   <div class="footer">
-    {{ activeTodoCount }} items left
+    {{ activeTodoCount }} 個項目待完成
   </div>
 </div>

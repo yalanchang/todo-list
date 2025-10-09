@@ -16,6 +16,9 @@ export class AppComponent implements OnInit {
   newTodoTitle = '';
   newTodoDescription = '';
   filter: 'all' | 'active' | 'completed' = 'all';
+  editingTodoId: number | null = null;
+  editingTitle = '';
+  editingDescription = '';
 
   constructor(private todoService: TodoService) {}
 
@@ -57,6 +60,29 @@ export class AppComponent implements OnInit {
 
   deleteTodo(id: number): void {
     this.todoService.deleteTodo(id);
+  }
+
+  startEditing(todo: Todo): void {
+    this.editingTodoId = todo.id;
+    this.editingTitle = todo.title;
+    this.editingDescription = todo.description;
+  }
+
+  cancelEditing(): void {
+    this.editingTodoId = null;
+    this.editingTitle = '';
+    this.editingDescription = '';
+  }
+
+  saveEditing(): void {
+    if (this.editingTodoId !== null && this.editingTitle.trim()) {
+      this.todoService.updateTodo(
+        this.editingTodoId,
+        this.editingTitle.trim(),
+        this.editingDescription.trim()
+      );
+      this.cancelEditing();
+    }
   }
 
   setFilter(filter: 'all' | 'active' | 'completed'): void {

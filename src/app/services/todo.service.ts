@@ -21,6 +21,13 @@ export class TodoService {
     this.todosSubject.next([...this.todosSubject.value, newTodo]);
   }
 
+  updateTodo(id: number, title: string, description: string): void {
+    const todos = this.todosSubject.value.map(todo =>
+      todo.id === id ? { ...todo, title, description } : todo
+    );
+    this.todosSubject.next(todos);
+  }
+
   toggleComplete(id: number): void {
     const todos = this.todosSubject.value.map(todo =>
       todo.id === id ? { ...todo, completed: !todo.completed } : todo
